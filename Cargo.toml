@@ -1,0 +1,7 @@
+[workspace]
+members = [
+  "crates/aether-protocol",
+  "crates/aether-compositor",
+  "crates/aether-macos-vision",
+]
+resolver = "2"

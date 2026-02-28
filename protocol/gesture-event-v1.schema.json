@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aetheros.dev/schema/gesture-event-v1.json",
+  "title": "AetherOS Gesture Event v1",
+  "type": "object",
+  "required": ["version", "timestamp", "type"],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "timestamp": {
+      "type": "number"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "cursor_move",
+        "pinch_start",
+        "pinch_end",
+        "two_hand_scale",
+        "open_palm"
+      ]
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": { "const": "cursor_move" }
+        }
+      },
+      "then": {
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": ["x", "y", "z", "confidence"],
+            "properties": {
+              "x": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "y": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "z": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": { "const": "pinch_start" }
+        }
+      },
+      "then": {
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": ["hand", "strength"],
+            "properties": {
+              "hand": { "type": "string", "enum": ["left", "right"] },
+              "strength": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": { "const": "pinch_end" }
+        }
+      },
+      "then": {
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": ["hand"],
+            "properties": {
+              "hand": { "type": "string", "enum": ["left", "right"] }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": { "const": "two_hand_scale" }
+        }
+      },
+      "then": {
+        "required": ["data"],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": ["scale_delta"],
+            "properties": {
+              "scale_delta": { "type": "number" }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": { "const": "open_palm" }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": false
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

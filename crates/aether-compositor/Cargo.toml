@@ -1,0 +1,30 @@
+[package]
+name = "aether-compositor"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = []
+preview-window = []
+
+[[bin]]
+name = "aether-preview"
+path = "src/bin/aether-preview.rs"
+required-features = ["preview-window"]
+
+[dependencies]
+aether-protocol = { path = "../aether-protocol" }
+anyhow = "1"
+bytemuck = { version = "1", features = ["derive"] }
+futures-util = "0.3"
+memmap2 = "0.9"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "net"] }
+tokio-tungstenite = "0.23"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+wayland-server = "0.31"
+wayland-protocols = { version = "0.32", features = ["server"] }
+wgpu = "0.19"
+winit = "0.29"
+pollster = "0.3"
